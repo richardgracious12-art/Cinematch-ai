@@ -14,7 +14,7 @@ export default function TrailerModal({ open, onClose, youtubeKey, title, configu
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-[60] grid place-items-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose}
+        <motion.div className="fixed inset-0 z-[600] grid place-items-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label={`${title} trailer`}>
           <motion.div className="w-full max-w-3xl overflow-hidden rounded-2xl bg-panel ring-1 ring-white/10" onClick={(e) => e.stopPropagation()}
             initial={{ scale: 0.92, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.92, y: 20 }}>
