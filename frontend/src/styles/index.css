@@ -1,0 +1,250 @@
+@import './theme.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--surface-900);
+  color: var(--text-primary);
+  font-family: 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold min-h-[44px];
+    transition: transform var(--duration-fast) var(--ease-spring),
+                box-shadow var(--duration-fast) var(--ease-smooth),
+                background-color var(--duration-fast) var(--ease-smooth);
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: var(--text-primary);
+    box-shadow: var(--shadow-glow-brand);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--brand-400), var(--brand-500));
+    box-shadow: 0 0 32px -2px var(--brand-500), 0 0 64px -4px rgba(124, 64, 255, 0.4);
+  }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--surface-700), var(--surface-600));
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--surface-600), var(--surface-500));
+    border-color: var(--border-strong);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-primary);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border-strong);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #FF4D6A, #E83D5A);
+    color: var(--text-primary);
+    box-shadow: 0 0 24px -4px #FF4D6A, 0 0 48px -8px rgba(255, 77, 106, 0.27);
+  }
+  .btn-danger:hover:not(:disabled) {
+    box-shadow: 0 0 32px -2px #FF4D6A, 0 0 64px -4px rgba(255, 77, 106, 0.4);
+  }
+
+  /* Chips / Badges */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    transition: all var(--duration-fast) var(--ease-smooth);
+  }
+  .chip:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--border-default); }
+
+  .chip-brand {
+    background: linear-gradient(135deg, rgba(124, 64, 255, 0.2), rgba(124, 64, 255, 0.1));
+    color: var(--brand-300);
+    border-color: rgba(124, 64, 255, 0.3);
+  }
+
+  .chip-success {
+    background: linear-gradient(135deg, rgba(0, 230, 118, 0.2), rgba(0, 230, 118, 0.1));
+    color: var(--pop-green);
+    border-color: rgba(0, 230, 118, 0.3);
+  }
+
+  .chip-warning {
+    background: linear-gradient(135deg, rgba(255, 107, 45, 0.2), rgba(255, 107, 45, 0.1));
+    color: var(--pop-orange);
+    border-color: rgba(255, 107, 45, 0.3);
+  }
+
+  .chip-pink {
+    background: linear-gradient(135deg, rgba(255, 45, 149, 0.2), rgba(255, 45, 149, 0.1));
+    color: var(--pop-pink);
+    border-color: rgba(255, 45, 149, 0.3);
+  }
+
+  /* Form Fields */
+  .field {
+    @apply w-full rounded-xl px-4 py-3 text-sm;
+    background: var(--surface-800);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    transition: all var(--duration-fast) var(--ease-smooth);
+  }
+  .field::placeholder { color: var(--text-muted); }
+  .field:focus {
+    outline: none;
+    border-color: var(--brand-500);
+    box-shadow: 0 0 0 3px rgba(124, 64, 255, 0.15);
+  }
+  .field:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .field-lg { @apply px-5 py-4 text-base rounded-2xl; }
+
+  /* Cards */
+  .card {
+    @apply rounded-2xl overflow-hidden;
+    background: var(--surface-800);
+    border: 1px solid var(--border-subtle);
+    transition: all var(--duration-base) var(--ease-smooth);
+  }
+  .card-hover:hover {
+    border-color: var(--border-default);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .card-glass {
+    @apply rounded-2xl overflow-hidden;
+    background: rgba(18, 18, 26, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Typography */
+  .text-display {
+    font-family: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(135deg, var(--brand-400), var(--brand-600), var(--pop-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Skeletons */
+  .skeleton {
+    @apply relative overflow-hidden;
+    background: linear-gradient(90deg, var(--surface-700) 25%, var(--surface-600) 50%, var(--surface-700) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  .skeleton-text {
+    @apply h-4 rounded skeleton;
+  }
+  .skeleton-title {
+    @apply h-6 rounded skeleton;
+  }
+  .skeleton-avatar {
+    @apply rounded-full skeleton;
+  }
+  .skeleton-card {
+    @apply aspect-[2/3] rounded-2xl skeleton;
+  }
+
+  /* Toasts */
+  .toast {
+    @apply fixed bottom-6 right-6 z-[700] flex items-center gap-3 rounded-2xl px-5 py-4 shadow-xl animate-fade-slide-up;
+    background: var(--surface-800);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+    min-width: 280px;
+    max-width: 420px;
+  }
+  .toast-success { border-left: 4px solid var(--pop-green); }
+  .toast-error { border-left: 4px solid #FF4D6A; }
+  .toast-info { border-left: 4px solid var(--brand-500); }
+  .toast-warning { border-left: 4px solid var(--pop-orange); }
+
+  /* Modal Backdrop */
+  .modal-backdrop {
+    @apply fixed inset-0 z-[400] bg-black/75 backdrop-blur-sm;
+    animation: fadeIn var(--duration-base) var(--ease-smooth) forwards;
+  }
+  .modal-content {
+    @apply relative z-[500] rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto;
+    background: var(--surface-800);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-xl);
+    animation: scaleIn var(--duration-base) var(--ease-spring) forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Page Transitions */
+  .page-enter {
+    animation: fadeSlideUp var(--duration-slow) var(--ease-smooth) forwards;
+  }
+  .page-exit {
+    animation: fadeSlideDown var(--duration-fast) var(--ease-snappy) forwards;
+  }
+
+  /* Scrollbar already in theme.css */
+
+  /* Glass utilities */
+  .glass { @apply bg-glass border-glass; }
+  .glass-strong { @apply bg-glass-strong border-glass; }
+}
+
+@layer utilities {
+  .spring-bounce { transition: transform var(--duration-base) var(--ease-spring); }
+  .spring-smooth { transition: all var(--duration-base) var(--ease-smooth); }
+  .spring-snappy { transition: all var(--duration-fast) var(--ease-snappy); }
+
+  .stagger-children > * {
+    animation: fadeSlideUp var(--duration-slow) var(--ease-smooth) forwards;
+    opacity: 0;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+  .stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+  .stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+  .stagger-children > *:nth-child(9) { animation-delay: 480ms; }
+  .stagger-children > *:nth-child(10) { animation-delay: 540ms; }
+  .stagger-children > *:nth-child(11) { animation-delay: 600ms; }
+  .stagger-children > *:nth-child(12) { animation-delay: 660ms; }
+}

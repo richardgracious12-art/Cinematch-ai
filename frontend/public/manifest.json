@@ -1,0 +1,46 @@
+{
+  "name": "CineMatch AI",
+  "short_name": "CineMatch",
+  "description": "Your vibe-based movie matchmaker. Describe your mood, find your perfect film.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0F",
+  "theme_color": "#7C40FF",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Vibe Check",
+      "short_name": "Vibe Check",
+      "description": "Describe your mood, find movies",
+      "url": "/vibe-search",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Surprise Me",
+      "short_name": "Surprise",
+      "description": "Get a random movie recommendation",
+      "url": "/surprise",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Watchlist",
+      "short_name": "Watchlist",
+      "description": "View your saved movies",
+      "url": "/watchlist",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
